@@ -116,12 +116,13 @@ const when = (iso) => new Intl.DateTimeFormat("en-US", {
 
 /** Bolt Group Marketing's Gold design system in what email clients render: tables, inline styles. */
 function brandMail(heading, company, body, env = process.env) {
-  const foot = (env.BOOKING_MAIL_FOOTER || company || "").trim();
+  const foot = (env.BOOKING_MAIL_FOOTER || company || "").trim(); // BOOKING_MAIL_LOGO: an https PNG for the header (email apps don't show SVG).
+  const logo = (env.BOOKING_MAIL_LOGO || "").trim();
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0;background:#f3efe7;font-family:Arial,Helvetica,sans-serif;color:#16130e">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3efe7"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%">
-<tr><td style="background:#e3b23c;padding:28px 28px 24px">${company ? `<div style="font:800 12px/1.3 Arial,sans-serif;letter-spacing:1px;text-transform:uppercase">${escapeHtml(company)}</div>` : ""}
-<div style="font:900 30px/1.05 Impact,'Arial Narrow',Arial,sans-serif;text-transform:uppercase;margin-top:10px">${escapeHtml(heading)}</div></td></tr>
+<tr><td style="background:#e3b23c;padding:28px 28px 24px">${logo ? `<img src="${escapeHtml(logo)}" width="220" height="57" alt="${escapeHtml(company || "Logo")}" style="display:block;width:220px;height:auto;border:0;font:800 14px/1.3 Arial,sans-serif;text-transform:uppercase;color:#16130e">` : company ? `<div style="font:800 12px/1.3 Arial,sans-serif;letter-spacing:1px;text-transform:uppercase">${escapeHtml(company)}</div>` : ""}
+<div style="font:900 30px/1.05 Impact,'Arial Narrow',Arial,sans-serif;text-transform:uppercase;margin-top:${logo ? 18 : 10}px">${escapeHtml(heading)}</div></td></tr>
 <tr><td style="background:#ffffff;padding:28px;font:16px/1.55 Arial,sans-serif">${body}</td></tr>
 ${foot ? `<tr><td style="padding:18px 4px;font:13px/1.5 Arial,sans-serif;color:#6f5a30">${escapeHtml(foot)}</td></tr>` : ""}
 </table></td></tr></table></body></html>`;
