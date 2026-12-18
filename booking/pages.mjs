@@ -486,6 +486,11 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 .done .eyebrow{font:800 13px/1.3 var(--font-sans);letter-spacing:.08em;color:var(--label)}
 .done .when{font-weight:900;font-size:clamp(2rem,1.5rem + 2vw,3rem);line-height:.95}
 
+/* With the wider Bolt fonts the calendar and the times need more room: stack the intro above the
+   picker below 1180px, and the times under the calendar when the card itself is narrow. */
+.pick{grid-template-columns:minmax(0,1fr) 200px}
+@media (max-width:1180px){.booking{grid-template-columns:1fr}.about{max-width:720px}}
+@media (max-width:760px){.pick{grid-template-columns:1fr}}
 @media (max-width:420px){.hero{margin-inline:12px}.bolt-head{padding-inline:12px}.bolt-foot{margin-inline:12px}}
 `;
 
