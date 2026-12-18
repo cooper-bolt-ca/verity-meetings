@@ -22,7 +22,7 @@ export const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;"
 const json = obj => JSON.stringify(obj).replace(/</g, "\\u003c");
 
 /** The site's font files, proxied by server.mjs at /assets/fonts/<name>. */
-export const FONT_FILES = ["tusker-grotesk.woff2", "aktiv-grotesk-400.woff2", "aktiv-grotesk-500.woff2", "aktiv-grotesk-700.woff2"];
+export const FONT_FILES = ["bolt-display.woff2", "bolt-sans.woff2"];
 
 /** A heading with its last word lit, the site's "one lit word" (the subject of the line). */
 export function lit(text) {
@@ -101,11 +101,11 @@ function shell({ title, body, boot = null, hero = false, share = null }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0a0b10">
+<meta name="theme-color" content="#e3b23c">
 <title>${esc(title)}</title>
 ${shareTags(title, share)}
-<link rel="preload" href="/assets/fonts/tusker-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/aktiv-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bolt-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bolt-sans.woff2" as="font" type="font/woff2" crossorigin>
 ${iconLinks}
 <link rel="stylesheet" href="/assets/app.css?v=${ASSET_VERSION}">
 </head>
@@ -188,10 +188,6 @@ export function renderMessage(title, text, { status = "", share = null } = {}) {
 }
 
 export const APP_CSS = `
-@font-face{font-family:"Tusker Grotesk";src:url("/assets/fonts/tusker-grotesk.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Aktiv Grotesk";src:url("/assets/fonts/aktiv-grotesk-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Aktiv Grotesk";src:url("/assets/fonts/aktiv-grotesk-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"Aktiv Grotesk";src:url("/assets/fonts/aktiv-grotesk-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 :root{
   --ground:#0a0b10;--surface:#111319;--ink:#ece9e2;--ivory:236 233 226;--teal:94 232 192;--lit-rgb:254 134 71;
   --primary:#fe8647;--muted:rgb(var(--ivory) / .6);--faint:rgb(var(--ivory) / .45);--rule:rgb(var(--ivory) / .07);--hair:rgb(var(--ivory) / .12);
@@ -394,6 +390,103 @@ label{display:grid;gap:7px;font-size:.92rem;font-weight:500}
 
 @media (max-width:420px){.site-wrap,.site-bar{padding-inline:16px}.flow{padding:14px}.grid{gap:2px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- Bolt Group Marketing: the Gold design system ----
+   Mirrors boltgroupsite src/styles/tokens.css and global.css: gold, ink and warm white,
+   Big Shoulders Display over DM Sans, square ink buttons, ink pills for choices.
+   When a token changes on the site, change it here too. */
+@font-face{font-family:"Bolt Display";src:url("/assets/fonts/bolt-display.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Bolt Sans";src:url("/assets/fonts/bolt-sans.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}
+:root{
+  --ground:#f3efe7;--surface:#f3efe7;--ink:#16130e;--ivory:22 19 14;--teal:22 19 14;--lit-rgb:227 178 60;
+  --gold:#e3b23c;--bronze:#8f7646;--label:#6f5a30;--line:#d9d0bf;--land:#e9e0cc;
+  --primary:#16130e;--muted:#6f5a30;--faint:#8f7646;--rule:#d9d0bf;--hair:#d9d0bf;--bad:#9a2c1c;--radius:0;
+  --font-display:"Bolt Display",Impact,"Arial Narrow",sans-serif;--font-sans:"Bolt Sans","Helvetica Neue",Arial,sans-serif;--font-mono:"Bolt Sans","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+html,body{background:var(--ground)}
+body{font:400 17px/1.55 var(--font-sans)}
+a{text-underline-offset:5px}
+
+/* header and footer (site-chrome.mjs) */
+.bolt-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px}
+.bolt-logo{display:flex;color:var(--ink)}
+.bolt-logo svg{height:34px;width:auto;display:block}
+.bolt-back{font:800 13px/1 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);border-bottom:2px solid currentColor;padding-bottom:3px}
+.bolt-foot{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 20px;padding:26px 0 34px;border-top:1px solid var(--line);font-size:14px;color:var(--label)}
+.bolt-foot a{color:var(--ink)}
+@media (max-width:520px){.bolt-logo svg{height:28px}.bolt-back{font-size:12px}}
+
+/* the block: one flat gold field at the top, in place of the dark hero */
+.hero{min-height:0;margin:0 20px 20px;background:var(--gold);overflow:visible}
+@media (min-width:768px){.hero{min-height:0}}
+.hero-bg{display:none}
+.hero-in,.hero-in.site-wrap{padding:clamp(28px,4.5vw,64px) clamp(20px,4vw,56px)}
+@media (min-width:768px){.hero-in{padding-top:clamp(28px,4.5vw,64px)}}
+.site-wrap{max-width:none}
+.page{padding-block:clamp(28px,4vw,56px)}
+
+/* type */
+.font-display{font-weight:900;letter-spacing:0}
+.font-display em{color:var(--ink);text-shadow:none}
+h1.font-display,.hero h1.font-display{font-size:clamp(46px,6.5vw,104px);line-height:.88;letter-spacing:0}
+.eyebrow{font:800 13px/1.3 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.desc,.hero .about .desc{color:var(--ink);font-size:1.15rem;line-height:1.5}
+.muted,.empty{color:var(--label)}
+
+/* panels sit flat on the gold, in warm white */
+.u-card,.hero .u-card,.hero .type.u-card{background:var(--ground);border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.type:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.type-name{font-weight:900;font-size:2rem;line-height:.95}
+.type-len{font:800 12px/1.4 var(--font-sans);letter-spacing:.08em;color:var(--label)}
+.type-desc{color:var(--ink)}
+.type-go{font:800 13px/1 var(--font-sans);letter-spacing:.06em;color:var(--ink)}
+.facts li{font:500 15px/1 var(--font-sans);letter-spacing:0;text-transform:none;border:1.5px solid var(--ink);border-radius:999px;padding:10px 15px;color:var(--ink)}
+
+/* the calendar and times */
+.flow h2{font:800 13px/1.4 var(--font-sans);letter-spacing:.08em;color:var(--label)}
+.icon{border:1.5px solid var(--ink);border-radius:0;background:transparent;color:var(--ink)}
+.icon:hover:not(:disabled){background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.dow{font:800 11px/1 var(--font-sans);letter-spacing:.08em;color:var(--label)}
+.day{border-radius:0;color:rgb(22 19 14 / .3);font-family:var(--font-sans)}
+.day.open{border-color:var(--ink);background:transparent;color:var(--ink);font-weight:700}
+.day.open:hover{background:var(--gold)}
+.day.sel{background:var(--ink);border-color:var(--ink);color:var(--gold);box-shadow:none}
+.slot{border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:500 15px/1 var(--font-sans);letter-spacing:0}
+.slot:hover{background:var(--ink);border-color:var(--ink);color:var(--ground);box-shadow:none}
+.tz{border-top-color:var(--line);color:var(--label)}
+
+/* the form */
+label{font:800 13px/1.3 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--label)}
+select,input,textarea{font:400 17px/1.4 var(--font-sans);text-transform:none;letter-spacing:0;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;padding:10px 2px}
+textarea{border:1.5px solid var(--ink);padding:10px 12px}
+.tz select{border:1.5px solid var(--ink);padding:6px 8px}
+select option{background:var(--ground);color:var(--ink)}
+.req{color:var(--bronze);text-transform:none;letter-spacing:0}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.chosen{border:0;border-radius:0;background:var(--gold);color:var(--ink);font-weight:700}
+.link,.done a{color:var(--ink)}
+.err{color:var(--bad)}
+.brief{border:1.5px solid var(--ink);border-radius:0;background:transparent}
+.brief-knob{background:var(--line);border-color:var(--ink)}
+.brief input:checked + .brief-knob{background:var(--gold);border-color:var(--ink)}
+.brief input:checked + .brief-knob::after{background:var(--ink)}
+.brief-note{border:0;border-radius:0;background:var(--land);color:var(--ink)}
+
+/* buttons: square and ink */
+.u-btn{border-radius:0;font:800 14px/1 var(--font-sans);letter-spacing:.06em;color:var(--ink)}
+.u-btn[data-glyph]::before{content:none}
+.u-btn-md{min-height:50px;padding:0 22px}
+.u-btn-primary,.u-btn-primary:hover{background:var(--ink);border-color:var(--ink);color:var(--ground);box-shadow:none}
+.u-btn-primary:hover{color:var(--gold)}
+.u-btn-ghost{color:var(--label)}
+.u-btn-ghost:hover{color:var(--ink)}
+.u-btn-danger{border:1.5px solid var(--bad);color:var(--bad)}
+.u-btn-danger:hover{background:rgb(154 44 28 / .08);border-color:var(--bad)}
+.done .eyebrow{font:800 13px/1.3 var(--font-sans);letter-spacing:.08em;color:var(--label)}
+.done .when{font-weight:900;font-size:clamp(2rem,1.5rem + 2vw,3rem);line-height:.95}
+
+@media (max-width:420px){.hero{margin-inline:12px}.bolt-head{padding-inline:12px}.bolt-foot{margin-inline:12px}}
 `;
 
 export const APP_JS = `(() => {
