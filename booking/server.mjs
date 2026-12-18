@@ -342,9 +342,9 @@ async function main() {
     catch (e) { console.error(`booking: the booking store is unreadable — is the booking_bookings table created (schema.sql)? ${e.message}`); process.exit(1); }
   }
 
-  const { onStuck, onCalendarMissed } = await import("./alerts.mjs").then(m => m.createAlerts({ noan, dryRun, env }));
+  const { onStuck, onCalendarMissed, onBooked } = await import("./alerts.mjs").then(m => m.createAlerts({ noan, dryRun, env }));
   const briefEnabled = env.BOOKING_BRIEF_ENABLED === "1";
-  const core = createBookingCore({ store, calendar, crm, config, publicUrl: env.BOOKING_PUBLIC_URL, onStuck, onCalendarMissed, briefEnabled, briefMinLeadMin: briefLeadFor(env) });
+  const core = createBookingCore({ store, calendar, crm, config, publicUrl: env.BOOKING_PUBLIC_URL, onStuck, onCalendarMissed, onBooked, briefEnabled, briefMinLeadMin: briefLeadFor(env) });
 
   const port = Number(env.PORT || 8080);
   createBookingServer({ core, env }).listen(port, () => {

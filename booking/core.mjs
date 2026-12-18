@@ -69,7 +69,7 @@ const BUSY_CACHE_MS = 60_000;
 export const hashToken = t => createHash("sha256").update(String(t)).digest("hex");
 const TOKEN_RX = /^[A-Za-z0-9_-]{20,128}$/;
 
-export function createBookingCore({ store, calendar, crm, config, publicUrl, now = () => new Date(), log = console.log, onStuck = async () => {}, onCalendarMissed = async () => {}, briefEnabled = false, briefMinLeadMin = BRIEF_MIN_LEAD_MIN,
+export function createBookingCore({ store, calendar, crm, config, publicUrl, now = () => new Date(), log = console.log, onStuck = async () => {}, onCalendarMissed = async () => {}, onBooked = async () => {}, briefEnabled = false, briefMinLeadMin = BRIEF_MIN_LEAD_MIN,
   deadlines: { noanItemMs = NOAN_ITEM_DEADLINE_MS, calendarMs = CALENDAR_DEADLINE_MS } = {} }) {
   const busyCache = new Map();   // host|min|max → { at, busy }
   const tzCache = new Map();     // host → { at, tz }
@@ -374,6 +374,9 @@ export function createBookingCore({ store, calendar, crm, config, publicUrl, now
       if (!row.calendar_synced_at) {
         await onCalendarMissed({ row, type, manageUrl: manageUrl(type, token) })
           .catch(e => log(`booking ${row.id}: fallback confirmation failed: ${e.message}`));
+      } else {
+        await onBooked({ row, type, manageUrl: manageUrl(type, token) })
+          .catch(e => log(`booking ${row.id}: confirmation email failed: ${e.message}`));
       }
       runNoanLater(row.id);
       return { ...view(row, type, cfg, avail.timeZone), manageUrl: manageUrl(type, token), brief: brief ? "requested" : input.brief === true ? "skipped" : null };
